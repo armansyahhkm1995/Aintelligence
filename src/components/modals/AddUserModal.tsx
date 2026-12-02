@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useApp } from '../../context/AppContext'
 import { UserRole } from '../../types'
-import { UserPlus, Edit3, X } from 'lucide-react'
+import { UserPlus, Edit3, X, Eye, EyeOff } from 'lucide-react'
 
 export const AddUserModal: React.FC = () => {
   const {
@@ -15,6 +15,8 @@ export const AddUserModal: React.FC = () => {
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [role, setRole] = useState<UserRole>('editor')
 
   useEffect(() => {
@@ -27,6 +29,8 @@ export const AddUserModal: React.FC = () => {
       setEmail('')
       setRole('editor')
     }
+    setPassword('')
+    setShowPassword(false)
   }, [userToEdit, isTambahPenggunaOpen])
 
   if (!isTambahPenggunaOpen) return null
@@ -104,6 +108,32 @@ export const AddUserModal: React.FC = () => {
               placeholder="Contoh: budi.prasetyo@rri.co.id"
               className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600"
             />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-800 mb-1">
+              Kata Sandi {!userToEdit && <span className="text-rose-500">*</span>}
+            </label>
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required={!userToEdit}
+                minLength={8}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={userToEdit ? 'Kosongkan jika tidak diubah' : 'Minimal 8 karakter'}
+                className="w-full pl-3 pr-9 py-2 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-md cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           <div>
