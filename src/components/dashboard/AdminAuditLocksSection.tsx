@@ -24,7 +24,6 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <span className="bg-blue-50 text-[#1866EF] text-xs font-semibold px-2.5 py-1 rounded-full border border-blue-200 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
             10 Naskah Terkini Terpantau
           </span>
         </div>
@@ -36,7 +35,6 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
         <div className="border border-slate-200 rounded-lg p-4 space-y-3 bg-slate-50/40">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#1866EF]"></span>
               <span className="text-xs font-bold text-slate-900">Arahan Artikel Terkini</span>
             </div>
             <button
@@ -140,7 +138,6 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
         <div className="border border-slate-200 rounded-lg p-4 space-y-3 bg-slate-50/40">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span className="text-xs font-bold text-slate-900">Draf Artikel Terkini</span>
             </div>
             <button

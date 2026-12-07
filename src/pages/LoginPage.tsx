@@ -6,16 +6,14 @@ import loginHero from '../assets/login-hero.png'
 import cfBrand from '../assets/cloudflare-brand.svg'
 
 export const LoginPage: React.FC = () => {
-  const { verify2FA, login } = useApp()
-  const [step, setStep] = useState<'login' | '2fa'>('login')
+  const { login } = useApp()
   const [identifier, setIdentifier] = useState('admin@rri.co.id')
   const [password, setPassword] = useState('••••••••••••')
   const [showPassword, setShowPassword] = useState(false)
   const [isHumanVerified, setIsHumanVerified] = useState(false)
-  const [otp, setOtp] = useState(['1', '2', '3', '4', '', ''])
   const [errorMsg, setErrorMsg] = useState('')
 
-  const handleProceedTo2FA = (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
     if (!identifier || !password) {
       setErrorMsg('Harap masukkan NIP/email dan kata sandi.')
@@ -25,35 +23,8 @@ export const LoginPage: React.FC = () => {
       setErrorMsg('Harap centang verifikasi "Verify you are human".')
       return
     }
-    login(identifier, password)
     setErrorMsg('')
-    setStep('2fa')
-  }
-
-  const handleOtpChange = (index: number, val: string) => {
-    if (val.length > 1) val = val.slice(-1)
-    const newOtp = [...otp]
-    newOtp[index] = val
-    setOtp(newOtp)
-
-    if (val && index < 5) {
-      const nextInput = document.getElementById(`otp-input-${index + 1}`)
-      nextInput?.focus()
-    }
-  }
-
-  const handleVerify2FA = (e: React.FormEvent) => {
-    e.preventDefault()
-    const fullCode = otp.join('')
-    if (fullCode.length < 6) {
-      setErrorMsg('Harap masukkan 6-digit kode OTP lengkap.')
-      return
-    }
     login(identifier, password)
-    const success = verify2FA(fullCode)
-    if (!success) {
-      setErrorMsg('Kode OTP salah. Coba masukkan 6 digit angka apa saja.')
-    }
   }
 
   return (
@@ -79,8 +50,7 @@ export const LoginPage: React.FC = () => {
             />
           </div>
 
-          {step === 'login' ? (
-            /* Login Form */
+          {/* Login Form */}
             <div className="space-y-6">
               <div>
                 <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
@@ -97,7 +67,7 @@ export const LoginPage: React.FC = () => {
                 </div>
               )}
 
-              <form onSubmit={handleProceedTo2FA} className="space-y-4">
+              <form onSubmit={handleLogin} className="space-y-4">
                 {/* Identifier Input */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-900 block">
@@ -165,83 +135,10 @@ export const LoginPage: React.FC = () => {
                   type="submit"
                   className="w-full h-[40px] bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs"
                 >
-                  Lanjutkan ke Verifikasi 2FA
+                  Masuk
                 </button>
               </form>
             </div>
-          ) : (
-            /* 2FA Form matching figma_2fa_screen.png */
-            <div className="space-y-6">
-              <div>
-                <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
-                  Verifikasi Dua Langkah (2FA)
-                </h1>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Kami mengirimkan 6-digit kode OTP ke <span className="font-semibold text-slate-800">email {identifier || 'editor@rri.co.id'}</span>.
-                </p>
-              </div>
-
-              {errorMsg && (
-                <div className="text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-[6px]">
-                  {errorMsg}
-                </div>
-              )}
-
-              <form onSubmit={handleVerify2FA} className="space-y-6">
-                {/* 6 OTP Inputs */}
-                <div className="flex justify-between gap-2.5">
-                  {otp.map((digit, i) => (
-                    <input
-                      key={i}
-                      id={`otp-input-${i}`}
-                      type="text"
-                      maxLength={1}
-                      value={digit}
-                      onChange={(e) => handleOtpChange(i, e.target.value)}
-                      className={`w-12 h-12 text-center text-base font-bold rounded-[6px] border bg-white focus:outline-none transition-all ${
-                        digit
-                          ? 'border-[#DBEAFE] text-slate-900 bg-white'
-                          : i === 4
-                          ? 'border-[#1866EF] ring-1 ring-[#1866EF] text-slate-900'
-                          : 'border-[#DBEAFE] text-slate-900'
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <div className="text-center text-xs text-slate-400">
-                  Kode berlaku dalam 04:28 WIB ·{' '}
-                  <button
-                    type="button"
-                    onClick={() => setOtp(['9', '8', '7', '6', '5', '4'])}
-                    className="text-[#1866EF] font-semibold hover:underline"
-                  >
-                    Kirim ulang kode
-                  </button>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full h-[40px] bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs"
-                >
-                  Verifikasi & Masuk ke Dashboard
-                </button>
-
-                <div className="text-center pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStep('login')
-                      setErrorMsg('')
-                    }}
-                    className="text-xs text-slate-600 hover:text-slate-900 font-medium transition-colors"
-                  >
-                    ← Kembali ke Layar Login Utama
-                  </button>
-                </div>
-              </form>
-            </div>
-          )}
         </div>
       </div>
     </div>

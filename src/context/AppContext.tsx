@@ -50,7 +50,6 @@ interface AppContextType {
   currentUser: User
   isAuthenticated: boolean
   login: (email: string, password?: string) => boolean
-  verify2FA: (code: string) => boolean
   logout: () => void
 
   // Keywords & Bulk Override
@@ -408,15 +407,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setCurrentUser(adminUser)
       setStored('user', adminUser)
     }
+    setIsAuthenticated(true)
     return true
-  }
-
-  const verify2FA = (code: string) => {
-    if (code.length === 6) {
-      setIsAuthenticated(true)
-      return true
-    }
-    return false
   }
 
   const logout = () => {
@@ -647,7 +639,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         isAuthenticated,
         login,
-        verify2FA,
         logout,
         keywords,
         selectedKeywordIds,
