@@ -17,6 +17,7 @@ import { ToastDocPage } from '../../pages/ToastDocPage'
 import { ErrorEmptyDocPage } from '../../pages/ErrorEmptyDocPage'
 import { LoginPage } from '../../pages/LoginPage'
 import { ErrorBoundary } from '../common/ErrorBoundary'
+import { useMobileTableCards } from '../../lib/useMobileTableCards'
 
 // Modals & Drawers
 import { BulkOverrideModal } from '../modals/BulkOverrideModal'
@@ -46,6 +47,9 @@ export const AppLayout: React.FC = () => {
       setCurrentPage('dashboard')
     }
   }, [currentUser, currentPage, setCurrentPage])
+
+  // Siapkan penanda agar tabel tampil sebagai kartu di ponsel
+  useMobileTableCards(isAuthenticated)
 
   if (!isAuthenticated) {
     return <LoginPage />

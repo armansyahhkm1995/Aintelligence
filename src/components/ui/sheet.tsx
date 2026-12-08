@@ -82,7 +82,7 @@ export function SheetContent({ className, children }: { className?: string; chil
 
 export function SheetFooter({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn('p-6 border-t border-slate-200 bg-slate-50/50 flex items-center justify-end gap-3', className)}>
+    <div className={cn('p-6 border-t border-slate-200 bg-slate-50/50 m-actions m-actions-rev flex items-center justify-end gap-3', className)}>
       {children}
     </div>
   )

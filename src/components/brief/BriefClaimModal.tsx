@@ -31,7 +31,7 @@ export const BriefClaimModal: React.FC<BriefClaimModalProps> = ({
           <div className="p-3.5 bg-blue-50/60 border border-blue-100 rounded-xl mb-5 text-xs text-blue-900 leading-relaxed">
             Ketika Anda mengambil arahan artikel ini, sistem akan menguncinya atas nama Anda (<span className="font-bold">{currentUserName}</span>). Editor lain tidak dapat masuk atau mengeditnya sampai Anda mengklik tombol <strong>Lepas Arahan Artikel</strong>.
           </div>
-          <div className="flex items-center justify-end gap-3 pt-1">
+          <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}

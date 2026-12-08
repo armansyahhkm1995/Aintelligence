@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { useToast } from '../context/ToastContext'
+import { MobilePagination } from '../components/common/MobilePagination'
 
 interface TaskItem {
   id: string
@@ -301,7 +302,7 @@ export const AntreanTugasPage: React.FC = () => {
                   setFilterStatus('')
                   setFilterType('')
                 }}
-                className="w-auto h-[40px] px-4 border border-[#FEE2E2] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-[6px] transition-colors shrink-0 whitespace-nowrap cursor-pointer"
+                className="w-full sm:w-auto h-[40px] px-4 border border-[#FEE2E2] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-[6px] transition-colors shrink-0 whitespace-nowrap cursor-pointer"
               >
                 Bersihkan Filter
               </button>
@@ -426,7 +427,8 @@ export const AntreanTugasPage: React.FC = () => {
           </div>
 
           {/* Pagination Bar */}
-          <div className="p-3.5 bg-white border-t border-[#DBEAFE] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <MobilePagination totalItems={counts.antre + counts.diproses + counts.selesai + counts.gagal} noun="tugas" pageSizeOptions={[10, 25, 50]} />
+          <div className="p-3.5 bg-white border-t border-[#DBEAFE] hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <div className="flex items-center justify-between w-full sm:w-auto gap-2">
               <span>Menampilkan 1-10 dari {counts.antre + counts.diproses + counts.selesai + counts.gagal} tugas</span>
               <div className="relative">

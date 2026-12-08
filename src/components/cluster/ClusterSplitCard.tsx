@@ -83,7 +83,7 @@ export const ClusterSplitCard: React.FC<ClusterSplitCardProps> = ({
       </div>
 
       {/* Action Buttons Row */}
-      <div className="flex items-center justify-end gap-2.5 pt-1">
+      <div className="m-actions flex items-center justify-end gap-2.5 pt-1">
         <button
           type="button"
           onClick={onReject}

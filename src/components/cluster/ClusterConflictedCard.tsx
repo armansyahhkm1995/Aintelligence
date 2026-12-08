@@ -192,7 +192,7 @@ export const ClusterConflictedCard: React.FC<ClusterConflictedCardProps> = ({
       </div>
 
       {/* Action Buttons Row */}
-      <div className="flex items-center justify-end gap-2.5 pt-1 flex-wrap">
+      <div className="m-actions flex items-center justify-end gap-2.5 pt-1 flex-wrap">
         {isRejected ? (
           <button
             type="button"

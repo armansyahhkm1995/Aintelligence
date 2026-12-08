@@ -58,7 +58,7 @@ export const EditorialRulesTab: React.FC<EditorialRulesTabProps> = ({
         <button
           type="button"
           onClick={onAddNewRule}
-          className="h-[36px] px-4 bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs flex items-center gap-1.5 shrink-0 self-start sm:self-center cursor-pointer"
+          className="h-[36px] px-4 bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs flex w-full sm:w-auto justify-center items-center gap-1.5 shrink-0 sm:self-center cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Tambah Aturan Baru</span>
@@ -123,7 +123,7 @@ export const EditorialRulesTab: React.FC<EditorialRulesTabProps> = ({
               }}
               className="h-[40px] px-4 text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-[6px] transition-colors shrink-0 w-full sm:w-auto cursor-pointer"
             >
-              Reset Filter
+              Bersihkan Filter
             </button>
           )}
         </div>

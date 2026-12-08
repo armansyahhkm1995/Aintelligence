@@ -54,7 +54,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <div className="relative inline-block text-left">
+        <div className="relative inline-block text-left w-full sm:w-auto">
           <button
             type="button"
             onClick={() => {
@@ -68,7 +68,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
                 ? 'Kuota token LLM habis. Unggah CSV dinonaktifkan.'
                 : undefined
             }
-            className={`h-10 px-6 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center justify-center gap-2 ${
+            className={`w-full sm:w-auto h-10 px-6 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center justify-center gap-2 ${
               isTokenExhausted
                 ? 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed shadow-none'
                 : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
@@ -94,7 +94,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
           </button>
 
           {!isTokenExhausted && isDropdownOpen && (
-            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl z-30 overflow-hidden text-left py-1.5 animate-in fade-in zoom-in-95">
+            <div className="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 top-full mt-2 w-full sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl z-30 overflow-hidden text-left py-1.5 animate-in fade-in zoom-in-95">
               <div className="px-3 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Pilih Format Impor
               </div>

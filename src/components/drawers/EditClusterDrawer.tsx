@@ -234,17 +234,17 @@ export const EditClusterDrawer: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-800">
               Tambah Keyword ke Cluster
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
                 value={newKeywordInput}
                 onChange={(e) => setNewKeywordInput(e.target.value)}
                 placeholder="Cari dari daftar kata kunci baru..."
-                className="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                className="w-full sm:flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg transition-colors flex items-center gap-1 shrink-0"
+                className="w-full sm:w-auto min-h-11 sm:min-h-0 justify-center px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg transition-colors flex items-center gap-1 shrink-0"
               >
                 <Plus className="w-3 h-3" />
                 <span>Tambah</span>
@@ -258,7 +258,7 @@ export const EditClusterDrawer: React.FC = () => {
           <p className="text-[10px] text-slate-500 leading-tight">
             Perubahan struktur akan memicu AI untuk memvalidasi ulang potensi kanibalisasi.
           </p>
-          <div className="flex items-center justify-end gap-2.5">
+          <div className="m-actions flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setIsEditClusterDrawerOpen(false)}

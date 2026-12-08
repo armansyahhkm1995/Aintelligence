@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { ImportHistoryItem } from './types'
+import { MobilePagination } from '../common/MobilePagination'
 
 interface CsvHistoryTableProps {
   historyData: ImportHistoryItem[]
@@ -101,7 +102,8 @@ export const CsvHistoryTable: React.FC<CsvHistoryTableProps> = ({
       </div>
 
       {/* Pagination Footer */}
-      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <MobilePagination totalItems={42} currentPage={activePage} pageSize={pageSize} onPageChange={setActivePage} onPageSizeChange={(s) => { setPageSize(s); setActivePage(1) }} />
+      <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
         <div className="flex items-center gap-2">
           <span>Menampilkan 1-5 dari 42 data</span>
           <div className="relative inline-block">

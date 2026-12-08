@@ -10,6 +10,7 @@ import { MilestoneStepper } from '../common/MilestoneStepper'
 import { NextStepBanner } from '../common/NextStepBanner'
 import { MobileRecordCard } from '../common/MobileRecordCard'
 import type { DraftTableRow } from './types'
+import { MobilePagination } from '../common/MobilePagination'
 
 interface DraftTableViewProps {
   draftList: DraftTableRow[]
@@ -87,6 +88,18 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </select>
             <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('')
+              setStatusFilter('Semua')
+              setActivePage(1)
+            }}
+            className="w-full sm:w-auto h-10 px-4 border border-[#FECACA] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
+          >
+            Bersihkan Filter
+          </button>
         </div>
 
         {/* Daftar kartu (ponsel) */}
@@ -288,7 +301,8 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
         </div>
 
         {/* Pagination Footer */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <MobilePagination totalItems={50} currentPage={activePage} pageSize={pageSize} onPageChange={setActivePage} onPageSizeChange={(s) => { setPageSize(s); setActivePage(1) }} />
+        <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <span>Menampilkan 1-5 dari 50 data</span>
             <div className="relative inline-block">
@@ -314,7 +328,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(1)}
-              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 1
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -324,7 +338,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(2)}
-              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 2
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -334,7 +348,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(3)}
-              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 3
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -342,11 +356,10 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             >
               3
             </button>
-            <span className="hidden sm:inline px-1 text-slate-400">...</span>
-            <span className="sm:hidden px-2 text-xs font-semibold text-slate-700">Hal. {activePage}</span>
+            <span className="px-1 text-slate-400">...</span>
             <button
               onClick={() => setActivePage(10)}
-              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 10
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'

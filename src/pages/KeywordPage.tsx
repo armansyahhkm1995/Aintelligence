@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { MilestoneStepper } from '../components/common/MilestoneStepper'
 import { NextStepBanner } from '../components/common/NextStepBanner'
+import { MobilePagination } from '../components/common/MobilePagination'
 
 interface KeywordRow {
   id: string
@@ -221,7 +222,7 @@ export const KeywordPage: React.FC = () => {
           type="button"
           onClick={handleClassifyWithAI}
           disabled={isTokenExhausted}
-          className={`h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto ${
+          className={`w-full sm:w-auto justify-center h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 shrink-0 sm:self-auto ${
             isTokenExhausted
               ? 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed shadow-none'
               : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
@@ -501,7 +502,8 @@ export const KeywordPage: React.FC = () => {
         </div>
 
         {/* 6. Pagination Footer matching Image 1 */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <MobilePagination totalItems={42} currentPage={activePage} pageSize={pageSize} onPageChange={setActivePage} onPageSizeChange={(s) => { setPageSize(s); setActivePage(1) }} />
+        <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <span>Menampilkan 1-5 dari 42 data</span>
             <div className="relative inline-block">

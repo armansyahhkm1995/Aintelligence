@@ -4,6 +4,7 @@ import { MilestoneStepper } from '../common/MilestoneStepper'
 import { NextStepBanner } from '../common/NextStepBanner'
 import { MobileRecordCard } from '../common/MobileRecordCard'
 import { BriefTableRow } from './types'
+import { MobilePagination } from '../common/MobilePagination'
 
 interface BriefTableViewProps {
   briefList: BriefTableRow[]
@@ -82,6 +83,18 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
             </select>
             <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('')
+              setStatusFilter('Semua')
+              setActivePage(1)
+            }}
+            className="w-full sm:w-auto h-10 px-4 border border-[#FECACA] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
+          >
+            Bersihkan Filter
+          </button>
         </div>
 
         {/* Daftar kartu (ponsel) */}
@@ -300,7 +313,8 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
         </div>
 
         {/* Pagination Footer */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <MobilePagination totalItems={50} currentPage={activePage} pageSize={pageSize} onPageChange={setActivePage} onPageSizeChange={(s) => { setPageSize(s); setActivePage(1) }} />
+        <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <span>Menampilkan 1-{Math.min(pageSize, filteredBriefs.length)} dari 50 data</span>
             <div className="relative inline-block">

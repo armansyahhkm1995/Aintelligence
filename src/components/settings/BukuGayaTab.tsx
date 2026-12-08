@@ -111,7 +111,7 @@ export const BukuGayaTab: React.FC = () => {
 
       {/* Section 2: Struktur Baku Heading Artikel */}
       <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center justify-between">
           <div>
             <label className="text-xs font-semibold text-slate-900 block">
               Struktur Baku Heading Artikel (Template Output AI)
@@ -121,11 +121,11 @@ export const BukuGayaTab: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={handleAddHeading}
-              className="h-[32px] px-3 border border-[#DBEAFE] hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-[6px] transition-colors cursor-pointer"
+              className="w-full sm:w-auto h-[40px] sm:h-[32px] px-3 border border-[#DBEAFE] hover:bg-slate-50 text-slate-800 text-xs font-semibold rounded-[6px] transition-colors cursor-pointer"
             >
               Tambah Heading
             </button>
@@ -240,7 +240,7 @@ export const BukuGayaTab: React.FC = () => {
       </div>
 
       {/* Bottom Card Footer */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+      <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
         <button
           type="button"
           onClick={() => {}}
@@ -304,7 +304,7 @@ export const BukuGayaTab: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+              <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsConfirmModalOpen(false)}

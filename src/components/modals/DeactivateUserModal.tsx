@@ -36,7 +36,7 @@ export const DeactivateUserModal: React.FC = () => {
             <strong className="text-slate-900">{userToDeactivate.name}</strong>? Pengguna tidak akan bisa mengakses dasbor Riset & Produksi Berita sampai Anda aktifkan kembali akunnya
           </p>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <button
               type="button"
               onClick={() => setIsNonaktifkanPenggunaOpen(false)}

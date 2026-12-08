@@ -100,7 +100,7 @@ export const ClusterFilterBar: React.FC<ClusterFilterBarProps> = ({
             onClick={onClearFilters}
             className="w-full sm:w-auto h-[40px] px-4 border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold rounded-lg transition-colors shrink-0 cursor-pointer"
           >
-            Reset Filter
+            Bersihkan Filter
           </button>
         )}
       </div>

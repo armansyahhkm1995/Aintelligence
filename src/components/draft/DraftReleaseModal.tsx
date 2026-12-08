@@ -24,7 +24,7 @@ export const DraftReleaseModal: React.FC<DraftReleaseModalProps> = ({
           <p className="text-xs text-slate-600 leading-relaxed mb-4">
             Apakah Anda yakin ingin melepas draft artikel ini? Jika Anda melepasnya, draft artikel ini akan berstatus <span className="font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Tersedia</span> kembali dan dapat dipakai serta dikerjakan oleh editor lain.
           </p>
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}

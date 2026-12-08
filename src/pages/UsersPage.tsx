@@ -8,6 +8,7 @@ import {
   Edit3,
   Trash2,
 } from 'lucide-react'
+import { MobilePagination } from '../components/common/MobilePagination'
 
 export const UsersPage: React.FC = () => {
   const {
@@ -119,7 +120,7 @@ export const UsersPage: React.FC = () => {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="h-[40px] px-4 bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs flex items-center gap-1.5 shrink-0 self-start sm:self-center"
+          className="h-[40px] px-4 bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-[6px] transition-colors shadow-xs flex w-full sm:w-auto justify-center items-center gap-1.5 shrink-0 sm:self-center"
         >
           <UserPlus className="w-4 h-4" />
           <span>Tambah Pengguna Baru</span>
@@ -207,7 +208,7 @@ export const UsersPage: React.FC = () => {
                 setFilterRole('')
                 setFilterStatus('')
               }}
-              className="w-auto h-[40px] px-4 border border-[#FEE2E2] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-[6px] transition-colors shrink-0 whitespace-nowrap self-start sm:self-auto cursor-pointer"
+              className="w-full sm:w-auto h-[40px] px-4 border border-[#FEE2E2] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-[6px] transition-colors shrink-0 whitespace-nowrap sm:self-auto cursor-pointer"
             >
               Bersihkan Filter
             </button>
@@ -310,7 +311,8 @@ export const UsersPage: React.FC = () => {
           </div>
 
           {/* Pagination Bar */}
-          <div className="p-3.5 bg-white border-t border-[#DBEAFE] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <MobilePagination totalItems={42} pageSizeOptions={[10, 25, 50]} />
+          <div className="p-3.5 bg-white border-t border-[#DBEAFE] hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <div className="flex items-center justify-between w-full sm:w-auto gap-2">
               <span>Menampilkan 1-5 dari 42 data</span>
               <div className="relative">

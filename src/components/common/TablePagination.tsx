@@ -1,5 +1,6 @@
 import React from 'react'
 import { ChevronDown } from 'lucide-react'
+import { MobilePagination } from './MobilePagination'
 
 export interface TablePaginationProps {
   currentPage: number
@@ -39,7 +40,16 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
   }
 
   return (
-    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+    <>
+    <MobilePagination
+      totalItems={totalItems}
+      currentPage={currentPage}
+      pageSize={pageSize}
+      onPageChange={onPageChange}
+      onPageSizeChange={onPageSizeChange}
+      pageSizeOptions={pageSizeOptions}
+    />
+    <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
       <div className="flex items-center gap-2">
         <span>
           Menampilkan {start}-{end} dari {totalItems} data
@@ -107,5 +117,6 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
         </button>
       </div>
     </div>
+    </>
   )
 }

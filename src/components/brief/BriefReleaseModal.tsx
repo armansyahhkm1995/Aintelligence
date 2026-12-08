@@ -28,7 +28,7 @@ export const BriefReleaseModal: React.FC<BriefReleaseModalProps> = ({
           <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl mb-5 text-xs text-amber-900 leading-relaxed">
             Status naskah akan dikembalikan menjadi <span className="font-bold text-emerald-700">Tersedia</span>. Gembok kepemilikan Anda akan dicabut dan arahan artikel ini dapat diambil kembali oleh editor lain.
           </div>
-          <div className="flex items-center justify-end gap-3 pt-1">
+          <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-1">
             <button
               type="button"
               onClick={onClose}

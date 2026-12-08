@@ -30,11 +30,11 @@ export const CsvRetentionBanner: React.FC<CsvRetentionBannerProps> = ({
           <strong>{retentionDays} hari</strong>). Perbarui dataset riset secara berkala agar arahan editorial dan tren topik tetap relevan serta akurat.
         </p>
       </div>
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="m-actions flex items-center gap-2 shrink-0">
         <button
           type="button"
           onClick={onUploadClick}
-          className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+          className="w-full sm:w-auto justify-center px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5"
         >
           <Upload className="w-3.5 h-3.5" />
           <span>Unggah Sekarang</span>
@@ -43,10 +43,11 @@ export const CsvRetentionBanner: React.FC<CsvRetentionBannerProps> = ({
           <button
             type="button"
             onClick={onDismiss}
-            className="p-2 text-amber-700 hover:text-amber-900 hover:bg-amber-100/60 rounded-lg transition-colors cursor-pointer"
+            className="p-2 text-amber-700 hover:text-amber-900 hover:bg-amber-100/60 rounded-lg transition-colors cursor-pointer inline-flex items-center gap-1.5 border border-amber-200 sm:border-transparent"
             title="Tutup Pemberitahuan"
           >
             <X className="w-4 h-4" />
+            <span className="sm:hidden text-xs font-semibold">Tutup</span>
           </button>
         )}
       </div>

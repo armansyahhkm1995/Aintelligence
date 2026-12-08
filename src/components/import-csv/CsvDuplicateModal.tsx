@@ -87,7 +87,7 @@ export const CsvDuplicateModal: React.FC<CsvDuplicateModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-100 m-actions m-actions-rev flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}

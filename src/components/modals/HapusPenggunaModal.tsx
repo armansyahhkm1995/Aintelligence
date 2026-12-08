@@ -36,7 +36,7 @@ export const HapusPenggunaModal: React.FC = () => {
             <strong className="text-slate-900">{userToDelete.name}</strong>? Tindakan ini tidak dapat dibatalkan dan seluruh hak akses akun pengguna akan dihapus permanen dari sistem.
           </p>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="m-actions m-actions-rev flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <button
               type="button"
               onClick={() => setIsHapusPenggunaOpen(false)}

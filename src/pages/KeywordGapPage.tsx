@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext'
 import { Search, ChevronDown } from 'lucide-react'
 import { MilestoneStepper } from '../components/common/MilestoneStepper'
 import { NextStepBanner } from '../components/common/NextStepBanner'
+import { MobilePagination } from '../components/common/MobilePagination'
 
 export const KeywordGapPage: React.FC = () => {
   const { keywordGapList } = useApp()
@@ -239,7 +240,8 @@ export const KeywordGapPage: React.FC = () => {
         </div>
 
         {/* Pagination Footer matching KeywordPage styling */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <MobilePagination totalItems={filteredItems.length} currentPage={activePage} pageSize={pageSize} onPageChange={setActivePage} onPageSizeChange={(s) => { setPageSize(s); setActivePage(1) }} />
+        <div className="pt-2 hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <span>
               Menampilkan {filteredItems.length > 0 ? (activePage - 1) * pageSize + 1 : 0}-

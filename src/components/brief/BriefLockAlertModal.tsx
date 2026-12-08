@@ -35,7 +35,7 @@ export const BriefLockAlertModal: React.FC<BriefLockAlertModalProps> = ({
           <p className="text-xs text-slate-600 mb-5 leading-relaxed">
             Anda baru dapat mengambil atau melihat arahan artikel ini setelah editor tersebut melepaskannya.
           </p>
-          <div className="flex items-center justify-end">
+          <div className="m-actions flex items-center justify-end">
             <button
               type="button"
               onClick={onClose}

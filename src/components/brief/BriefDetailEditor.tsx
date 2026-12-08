@@ -259,7 +259,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
 
           {/* Card 3: Pertanyaan Utama */}
           <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center justify-between">
               <div>
                 <label className="text-xs font-bold text-slate-900 block">
                   Pertanyaan Utama ({mainQuestions.length}/10)
@@ -272,7 +272,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
                 <button
                   type="button"
                   onClick={handleAddQuestion}
-                  className="text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
+                  className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 border border-[#BFDBFE] sm:border-0 rounded-lg sm:rounded-none text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Tambah Pertanyaan dengan AI</span>
@@ -334,7 +334,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
 
           {/* Card 5: Kerangka Naskah */}
           <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center justify-between">
               <label className="text-xs font-bold text-slate-900 block">
                 Kerangka Naskah
               </label>
@@ -342,7 +342,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
                 <button
                   type="button"
                   onClick={handleAddHeading}
-                  className="text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
+                  className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 border border-[#BFDBFE] sm:border-0 rounded-lg sm:rounded-none text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Tambah</span>
@@ -458,7 +458,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
 
           {/* Card 6: Daftar URL/penerbit/sumber pendukung */}
           <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center justify-between">
               <label className="text-xs font-bold text-slate-900 block">
                 Daftar URL/penerbit/sumber pendukung
               </label>
@@ -466,7 +466,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingSource(true)}
-                  className="text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
+                  className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 border border-[#BFDBFE] sm:border-0 rounded-lg sm:rounded-none text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Tambah</span>
@@ -556,7 +556,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
 
           {/* Card 7: Rekomendasi Tautan Internal Portal RRI */}
           <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center justify-between">
               <label className="text-xs font-bold text-slate-900 block">
                 Rekomendasi Tautan Internal Portal RRI
               </label>
@@ -564,7 +564,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingLink(true)}
-                  className="text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
+                  className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 border border-[#BFDBFE] sm:border-0 rounded-lg sm:rounded-none text-xs font-semibold text-[#1866EF] hover:underline cursor-pointer inline-flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Tambah</span>

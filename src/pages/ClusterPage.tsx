@@ -253,7 +253,7 @@ export const ClusterPage: React.FC = () => {
           type="button"
           onClick={handleGenerateClustersWithAI}
           disabled={isTokenExhausted}
-          className={`h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto ${
+          className={`w-full sm:w-auto justify-center h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 shrink-0 sm:self-auto ${
             isTokenExhausted
               ? 'bg-slate-200 text-slate-400 border border-slate-300 cursor-not-allowed shadow-none'
               : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'

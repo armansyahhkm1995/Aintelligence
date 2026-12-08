@@ -1,5 +1,6 @@
 import React from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { MobilePagination } from '../common/MobilePagination'
 
 interface ClusterPaginationProps {
   totalItems?: number
@@ -17,7 +18,11 @@ export const ClusterPagination: React.FC<ClusterPaginationProps> = ({
   onPageSizeChange,
 }) => {
   return (
-    <div className="p-3.5 bg-white border border-[#DBEAFE] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 shadow-xs">
+    <>
+      <div className="sm:hidden p-3.5 bg-white border border-[#DBEAFE] rounded-xl shadow-xs">
+        <MobilePagination totalItems={totalItems} noun="kelompok topik" currentPage={currentPage} pageSize={pageSize} onPageChange={onPageChange} onPageSizeChange={onPageSizeChange} pageSizeOptions={[10, 25, 50]} />
+      </div>
+    <div className="p-3.5 bg-white border border-[#DBEAFE] rounded-xl hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 shadow-xs">
       <div className="flex items-center justify-between w-full sm:w-auto gap-2">
         <span>
           Menampilkan 1-{Math.min(pageSize, totalItems)} dari {totalItems} kelompok topik
@@ -84,5 +89,6 @@ export const ClusterPagination: React.FC<ClusterPaginationProps> = ({
         </button>
       </div>
     </div>
+    </>
   )
 }
