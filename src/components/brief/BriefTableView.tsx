@@ -84,17 +84,6 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
             <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('')
-              setStatusFilter('Semua')
-              setActivePage(1)
-            }}
-            className="w-full sm:w-auto h-10 px-4 border border-[#FECACA] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
-          >
-            Bersihkan Filter
-          </button>
         </div>
 
         {/* Daftar kartu (ponsel) */}
