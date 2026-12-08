@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Search, ChevronDown, Lock, Eye, Edit, RefreshCw } from 'lucide-react'
 import { MilestoneStepper } from '../common/MilestoneStepper'
 import { NextStepBanner } from '../common/NextStepBanner'
+import { MobileRecordCard } from '../common/MobileRecordCard'
 import { BriefTableRow } from './types'
 
 interface BriefTableViewProps {
@@ -41,7 +42,7 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
 
       {/* 2. Page Title and Description */}
       <div>
-        <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#1866EF] tracking-tight">
           50 Daftar Arahan Artikel
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
@@ -53,7 +54,7 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
       <NextStepBanner currentStep={4} />
 
       {/* 4. Table Container */}
-      <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-white border border-[#DBEAFE] rounded-xl p-3.5 sm:p-5 shadow-xs space-y-4">
         {/* Search & Filter Header Row */}
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
@@ -83,8 +84,46 @@ export const BriefTableView: React.FC<BriefTableViewProps> = ({
           </div>
         </div>
 
-        {/* Table */}
-        <div className="border border-[#DBEAFE] rounded-lg overflow-hidden">
+        {/* Daftar kartu (ponsel) */}
+        <ul className="md:hidden space-y-3">
+          {filteredBriefs.map((item) => {
+            const isApprovedItem = item.status.toLowerCase().includes('disetujui')
+            const isLockedByOther =
+              !isApprovedItem &&
+              item.processStatus === 'selesai' &&
+              item.editor !== '-' &&
+              (item.id === 'BRF-008' ||
+                (!item.editor.toLowerCase().includes((currentUser?.name || '').toLowerCase()) &&
+                  !(currentUser?.name || '').toLowerCase().includes(item.editor.toLowerCase())))
+            return (
+              <MobileRecordCard
+                key={item.id}
+                noun="Arahan"
+                title={item.title}
+                processStatus={item.processStatus}
+                status={item.status}
+                editor={item.editor}
+                isLockedByOther={isLockedByOther}
+                isApproved={isApprovedItem}
+                canRetry={currentUser?.role === 'admin'}
+                onRetry={(e) => onRetryProcess(item.id, e)}
+                onOpen={() => onRowClick(item)}
+                details={[
+                  { label: 'Kata kunci', value: item.mainKeyword },
+                  { label: 'Pendukung', value: item.supportingKeywords.join(', ') },
+                ]}
+              />
+            )
+          })}
+          {filteredBriefs.length === 0 && (
+            <li className="py-8 text-center text-xs text-slate-400">
+              Tidak ada arahan artikel yang cocok dengan pencarian.
+            </li>
+          )}
+        </ul>
+
+        {/* Table (tablet ke atas) */}
+        <div className="hidden md:block border border-[#DBEAFE] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs min-w-[850px]">
               <thead>

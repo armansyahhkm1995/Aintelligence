@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { MilestoneStepper } from '../common/MilestoneStepper'
 import { NextStepBanner } from '../common/NextStepBanner'
+import { MobileRecordCard } from '../common/MobileRecordCard'
 import type { DraftTableRow } from './types'
 
 interface DraftTableViewProps {
@@ -48,7 +49,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
 
       {/* 2. Page Title and Description */}
       <div>
-        <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#1866EF] tracking-tight">
           50 Daftar Draft Artikel
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
@@ -60,7 +61,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
       <NextStepBanner currentStep={5} />
 
       {/* 4. Table Container */}
-      <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-4">
+      <div className="bg-white border border-[#DBEAFE] rounded-xl p-3.5 sm:p-5 shadow-xs space-y-4">
         {/* Search Header Row & Status Filter */}
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
@@ -88,8 +89,44 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
           </div>
         </div>
 
-        {/* Table */}
-        <div className="border border-[#DBEAFE] rounded-lg overflow-hidden">
+        {/* Daftar kartu (ponsel) */}
+        <ul className="md:hidden space-y-3">
+          {filteredDrafts.map((item) => {
+            const currentUserName = currentUser?.name || 'Budi Santoso'
+            const isLockedByOther =
+              item.processStatus === 'selesai' &&
+              item.editor !== '-' &&
+              (item.id === 'DFT-001' ||
+                (!item.editor.toLowerCase().includes(currentUserName.toLowerCase()) &&
+                  !currentUserName.toLowerCase().includes(item.editor.toLowerCase())))
+            return (
+              <MobileRecordCard
+                key={item.id}
+                noun="Draf"
+                title={item.title}
+                processStatus={item.processStatus}
+                status={item.status}
+                editor={item.editor}
+                isLockedByOther={isLockedByOther}
+                canRetry={currentUser?.role === 'admin'}
+                onRetry={(e) => onRetryProcess(item.id, e)}
+                onOpen={() => onRowClick(item)}
+                details={[
+                  { label: 'Skor SEO', value: `${item.seoScore}/100` },
+                  { label: 'Versi', value: item.version },
+                ]}
+              />
+            )
+          })}
+          {filteredDrafts.length === 0 && (
+            <li className="py-8 text-center text-xs text-slate-400">
+              Tidak ada draf artikel yang cocok dengan pencarian.
+            </li>
+          )}
+        </ul>
+
+        {/* Table (tablet ke atas) */}
+        <div className="hidden md:block border border-[#DBEAFE] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs min-w-[850px]">
               <thead>
@@ -277,7 +314,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(1)}
-              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 1
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -287,7 +324,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(2)}
-              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 2
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -297,7 +334,7 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             </button>
             <button
               onClick={() => setActivePage(3)}
-              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 3
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'
@@ -305,10 +342,11 @@ export const DraftTableView: React.FC<DraftTableViewProps> = ({
             >
               3
             </button>
-            <span className="px-1 text-slate-400">...</span>
+            <span className="hidden sm:inline px-1 text-slate-400">...</span>
+            <span className="sm:hidden px-2 text-xs font-semibold text-slate-700">Hal. {activePage}</span>
             <button
               onClick={() => setActivePage(10)}
-              className={`w-8 h-8 rounded-lg font-bold flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-8 h-8 rounded-lg font-bold hidden sm:flex items-center justify-center transition-colors cursor-pointer ${
                 activePage === 10
                   ? 'bg-[#1866EF] text-white shadow-2xs'
                   : 'text-slate-700 hover:bg-slate-50'

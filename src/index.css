@@ -50,3 +50,27 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ---- Penyempurnaan ponsel ---- */
+@media (max-width: 639px) {
+  /* Font 16px mencegah iOS memperbesar layar otomatis saat kolom input difokuskan */
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Sentuhan: hilangkan jeda tap dan kilatan abu-abu bawaan browser */
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scroll samping di dalam tabel terasa halus dan tidak ikut menggulung halaman */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}

@@ -61,8 +61,34 @@ export const MilestoneStepper: React.FC<MilestoneStepperProps> = ({
     }
   }
 
+  const activeStep = STEPS.find((s) => s.num === currentStep)
+
   return (
-    <div className="bg-white rounded-xl border border-slate-200/90 p-2 sm:p-2.5 shadow-xs w-full overflow-x-auto">
+    <>
+    {/* Ringkasan ringkas untuk ponsel */}
+    <div className="sm:hidden bg-white rounded-xl border border-slate-200/90 p-3 shadow-xs w-full space-y-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-[11px] font-semibold text-slate-500">
+            Langkah {currentStep} dari {STEPS.length}
+          </div>
+          <div className="text-sm font-bold text-[#1866EF] truncate">{activeStep?.title}</div>
+        </div>
+        <div className="text-[11px] text-slate-400 shrink-0 text-right">{activeStep?.subtitle}</div>
+      </div>
+      <div className="flex gap-1" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={currentStep}>
+        {STEPS.map((step) => (
+          <div
+            key={step.num}
+            className={`h-1.5 flex-1 rounded-full ${
+              step.num < currentStep ? 'bg-[#10B981]' : step.num === currentStep ? 'bg-[#1866EF]' : 'bg-slate-200'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <div className="hidden sm:block bg-white rounded-xl border border-slate-200/90 p-2 sm:p-2.5 shadow-xs w-full overflow-x-auto">
       <div className="flex items-center justify-between min-w-[780px] gap-1 sm:gap-2">
         {STEPS.map((step, idx) => {
           const isCompleted = step.num < currentStep
@@ -138,5 +164,6 @@ export const MilestoneStepper: React.FC<MilestoneStepperProps> = ({
         })}
       </div>
     </div>
+    </>
   )
 }

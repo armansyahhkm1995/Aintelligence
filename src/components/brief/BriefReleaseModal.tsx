@@ -32,14 +32,14 @@ export const BriefReleaseModal: React.FC<BriefReleaseModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2.5 sm:py-2 min-h-11 sm:min-h-0 inline-flex items-center justify-center text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className="px-4 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm transition-colors cursor-pointer"
+              className="px-4 py-2.5 sm:py-2 min-h-11 sm:min-h-0 inline-flex items-center justify-center text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-lg shadow-sm transition-colors cursor-pointer"
             >
               Ya, Lepas Naskah
             </button>

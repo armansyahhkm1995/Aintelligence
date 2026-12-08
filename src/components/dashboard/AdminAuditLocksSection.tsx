@@ -11,7 +11,7 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
   onNavigateDraft,
 }) => {
   return (
-    <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-4">
+    <div className="bg-white border border-[#DBEAFE] rounded-xl p-3.5 sm:p-5 shadow-xs space-y-4">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -47,7 +47,7 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
             </button>
           </div>
 
-          <div className="max-h-[360px] overflow-y-auto pr-1 space-y-2">
+          <div className="sm:max-h-[360px] sm:overflow-y-auto sm:pr-1 space-y-2">
             {[
               {
                 id: 'BRF-001',
@@ -93,13 +93,13 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
               <div
                 key={idx}
                 onClick={onNavigateBrief}
-                className="p-3 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-3 hover:border-blue-300 hover:shadow-2xs transition-all cursor-pointer"
+                className="p-3 bg-white border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:border-blue-300 hover:shadow-2xs transition-all cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-slate-900 truncate">
+                  <p className="text-xs font-semibold text-slate-900 leading-snug sm:truncate">
                     {item.title}
                   </p>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 mt-1">
                     {item.editor !== '-' ? (
                       <span className="flex items-center gap-1 font-medium text-slate-700">
                         <User className="w-3 h-3 text-slate-400" />
@@ -117,7 +117,7 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
                 </div>
 
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 border ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold sm:shrink-0 self-start sm:self-auto border ${
                     item.statusType === 'available'
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                       : item.statusType === 'approved'
@@ -150,7 +150,7 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
             </button>
           </div>
 
-          <div className="max-h-[360px] overflow-y-auto pr-1 space-y-2">
+          <div className="sm:max-h-[360px] sm:overflow-y-auto sm:pr-1 space-y-2">
             {[
               {
                 id: 'DFT-001',
@@ -196,13 +196,13 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
               <div
                 key={idx}
                 onClick={onNavigateDraft}
-                className="p-3 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-3 hover:border-emerald-300 hover:shadow-2xs transition-all cursor-pointer"
+                className="p-3 bg-white border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:border-emerald-300 hover:shadow-2xs transition-all cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-slate-900 truncate">
+                  <p className="text-xs font-semibold text-slate-900 leading-snug sm:truncate">
                     {item.title}
                   </p>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500 mt-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 mt-1">
                     {item.editor !== '-' ? (
                       <span className="flex items-center gap-1 font-medium text-slate-700">
                         <User className="w-3 h-3 text-slate-400" />
@@ -220,7 +220,7 @@ export const AdminAuditLocksSection: React.FC<AdminAuditLocksSectionProps> = ({
                 </div>
 
                 <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 border ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold sm:shrink-0 self-start sm:self-auto border ${
                     item.statusType === 'available'
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                       : 'bg-emerald-50 text-emerald-700 border-emerald-200'

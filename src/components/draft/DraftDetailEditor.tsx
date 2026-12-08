@@ -77,7 +77,7 @@ export const DraftDetailEditor: React.FC<DraftDetailEditorProps> = ({
   const [isExportDraftDropdownOpen, setIsExportDraftDropdownOpen] = useState(false)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-24 lg:pb-0">
       {/* 1. Milestone Stepper: Step 5 Active (Hanya untuk Admin, disembunyikan untuk Editor) */}
       {currentUser?.role !== 'editor' && <MilestoneStepper currentStep={5} />}
 
@@ -93,16 +93,16 @@ export const DraftDetailEditor: React.FC<DraftDetailEditorProps> = ({
         </button>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1866EF] tracking-tight">
             {activeItemTitle}
           </h1>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
             {/* Button Tertiary: Versioning info & shortcut to versions page */}
             <button
               type="button"
               onClick={onOpenVersions}
-              className="h-10 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-lg transition-colors cursor-pointer shadow-2xs flex flex-col items-start justify-center text-left"
+              className="w-full sm:w-auto min-h-11 sm:min-h-0 sm:h-10 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-lg transition-colors cursor-pointer shadow-2xs flex flex-col items-start justify-center text-left"
               title="Lihat Riwayat Versi Draf Artikel"
             >
               <div className="flex items-center gap-1.5">
@@ -121,7 +121,7 @@ export const DraftDetailEditor: React.FC<DraftDetailEditorProps> = ({
               type="button"
               onClick={onRegenerateWithAI}
               disabled={isTokenExhausted}
-              className={`h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 ${
+              className={`w-full sm:w-auto justify-center min-h-11 sm:min-h-0 sm:h-10 px-4 text-xs font-semibold rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5 ${
                 isTokenExhausted
                   ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed shadow-none'
                   : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
@@ -380,7 +380,7 @@ export const DraftDetailEditor: React.FC<DraftDetailEditorProps> = ({
             <button
               type="button"
               onClick={onRequestRelease}
-              className="w-full h-10 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+              className="hidden lg:flex w-full h-10 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg transition-colors cursor-pointer items-center justify-center gap-1.5"
             >
               <LogOut className="w-4 h-4" />
               <span>Lepas Draft Artikel</span>
@@ -527,6 +527,18 @@ export const DraftDetailEditor: React.FC<DraftDetailEditorProps> = ({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Bilah aksi tetap di bawah layar (ponsel): Lepas selalu terjangkau */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+        <button
+          type="button"
+          onClick={onRequestRelease}
+          className="w-full min-h-11 bg-amber-50 active:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <LogOut className="w-4 h-4" />
+          <span>Lepas Draft Artikel</span>
+        </button>
       </div>
     </div>
   )

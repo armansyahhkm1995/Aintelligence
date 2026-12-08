@@ -35,14 +35,14 @@ export const BriefClaimModal: React.FC<BriefClaimModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2.5 sm:py-2 min-h-11 sm:min-h-0 inline-flex items-center justify-center text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
             >
               Batal
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className="px-4 py-2 text-xs font-bold text-white bg-[#1866EF] hover:bg-blue-600 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2.5 sm:py-2 min-h-11 sm:min-h-0 text-xs font-bold text-white bg-[#1866EF] hover:bg-blue-600 rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <span>Ambil & Kunci Arahan</span>
             </button>

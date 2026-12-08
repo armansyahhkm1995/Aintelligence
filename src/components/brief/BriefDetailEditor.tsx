@@ -147,7 +147,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-24 lg:pb-0">
       {/* 1. Milestone Stepper: Step 4 Active (Hanya untuk Admin, disembunyikan untuk Editor) */}
       {currentUser?.role !== 'editor' && <MilestoneStepper currentStep={4} />}
 
@@ -163,16 +163,16 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
         </button>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold text-[#1866EF] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#1866EF] tracking-tight">
             {activeItemTitle}
           </h1>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 sm:shrink-0">
             {/* Button Tertiary: Versioning info & shortcut to versions page */}
             <button
               type="button"
               onClick={onOpenVersions}
-              className="h-10 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-lg transition-colors cursor-pointer shadow-2xs flex flex-col items-start justify-center text-left"
+              className="w-full sm:w-auto min-h-11 sm:min-h-0 sm:h-10 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-lg transition-colors cursor-pointer shadow-2xs flex flex-col items-start justify-center text-left"
               title="Lihat Riwayat Versi Arahan Artikel"
             >
               <div className="flex items-center gap-1.5">
@@ -191,7 +191,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
               type="button"
               onClick={onRegenerateWithAI}
               disabled={isApproved || isTokenExhausted}
-              className={`h-10 px-4 text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs ${
+              className={`w-full sm:w-auto justify-center min-h-11 sm:min-h-0 sm:h-10 px-4 text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs ${
                 isApproved || isTokenExhausted
                   ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
                   : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
@@ -768,7 +768,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
               className={`w-full h-10 text-xs font-bold rounded-lg transition-colors shadow-xs ${
                 isApproved
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-not-allowed flex items-center justify-center gap-1.5'
-                  : 'bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
+                  : 'hidden lg:block bg-[#1866EF] hover:bg-blue-600 text-white cursor-pointer'
               }`}
               title={isApproved ? 'Arahan artikel ini sudah disetujui' : 'Setujui Arahan Artikel'}
             >
@@ -782,7 +782,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
                 onClick={() => {
                   showSuccess('Perubahan Tersimpan', 'Seluruh suntingan inline pada naskah arahan artikel berhasil disimpan.')
                 }}
-                className="w-full h-10 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+                className="hidden lg:flex w-full h-10 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer items-center justify-center gap-1.5 shadow-2xs"
                 title="Simpan suntingan inline arahan artikel"
               >
                 <Save className="w-3.5 h-3.5 text-slate-500" />
@@ -795,7 +795,7 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
               <button
                 type="button"
                 onClick={onRequestRelease}
-                className="w-full h-10 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                className="hidden lg:flex w-full h-10 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg transition-colors cursor-pointer items-center justify-center gap-1.5"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Lepas Arahan Artikel</span>
@@ -808,6 +808,37 @@ export const BriefDetailEditor: React.FC<BriefDetailEditorProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Bilah aksi tetap di bawah layar (ponsel): Simpan, Lepas, Setujui selalu terjangkau */}
+      {!isApproved && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              showSuccess('Perubahan Tersimpan', 'Seluruh suntingan inline pada naskah arahan artikel berhasil disimpan.')
+            }}
+            className="flex-1 min-h-11 bg-white active:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Save className="w-4 h-4 text-slate-500" />
+            <span>Simpan</span>
+          </button>
+          <button
+            type="button"
+            onClick={onRequestRelease}
+            className="flex-1 min-h-11 bg-amber-50 active:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Lepas</span>
+          </button>
+          <button
+            type="button"
+            onClick={onApprove}
+            className="flex-[1.3] min-h-11 bg-[#1866EF] active:bg-blue-700 text-white text-xs font-bold rounded-lg cursor-pointer"
+          >
+            Setujui
+          </button>
+        </div>
+      )}
     </div>
   )
 }

@@ -81,7 +81,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     >
       {children}
       {/* Toast Floating Container (Bottom Right) matching Figma node 1015:24010 */}
-      <div className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-md w-full pointer-events-none px-4 sm:px-0">
+      <div className="fixed top-[4.5rem] right-0 sm:top-auto sm:bottom-5 sm:right-5 z-[9999] flex flex-col gap-2.5 max-w-md w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((toast) => {
           const isSuccess = toast.type === 'success'
           const isWarning = toast.type === 'warning'
