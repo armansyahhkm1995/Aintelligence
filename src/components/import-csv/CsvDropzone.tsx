@@ -48,7 +48,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
               Perhatian: Kuota token LLM telah habis. Anda tidak dapat mengunggah berkas CSV baru hingga kuota token dipulihkan di menu Konfigurasi Token LLM.
             </span>
           ) : (
-            'Hanya format .CSV yang didukung. Maksimal 50.000 baris / 25 MB.'
+            'Format .CSV dan .XLSX didukung. Maksimal 50.000 baris / 25 MB.'
           )}
         </p>
       </div>

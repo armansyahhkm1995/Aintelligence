@@ -67,10 +67,10 @@ export const ImporCSVPage: React.FC = () => {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
-    if (!file.name.toLowerCase().endsWith('.csv')) {
+    if (!/\.(csv|xlsx)$/i.test(file.name)) {
       showWarning(
         'Format Berkas Tidak Didukung',
-        `Berkas '${file.name}' bukan CSV. Gunakan berkas .CSV hasil ekspor Semrush.`
+        `Berkas '${file.name}' bukan CSV atau XLSX. Gunakan berkas .CSV atau .XLSX hasil ekspor Semrush.`
       )
       return
     }
@@ -442,7 +442,7 @@ export const ImporCSVPage: React.FC = () => {
       <input
         ref={fileInputRef}
         type="file"
-        accept=".csv,text/csv"
+        accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         className="hidden"
         onChange={handleFileChosen}
       />
