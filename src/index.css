@@ -229,3 +229,29 @@ a,
     text-overflow: clip;
   }
 }
+
+@media (max-width: 639px) {
+  /* Kotak centang pada kartu: sejajar dengan judul, area sentuh besar */
+  table.m-cards tbody tr {
+    position: relative;
+  }
+  table.m-cards td[data-role='plain'] {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  table.m-cards td[data-role='plain'] input[type='checkbox'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  table.m-cards tbody tr:has(td[data-role='plain']) td[data-role='title'] {
+    padding-left: 2.25rem !important;
+    min-height: 1.75rem;
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
 import {
@@ -202,8 +202,20 @@ export const KeywordPage: React.FC = () => {
     filteredKeywords.length > 0 && selectedIds.length === filteredKeywords.length
   const showBulkAction = selectedIds.length > 1 || isHeaderChecked
 
+  // Kotak "Pilih semua" (ponsel): status setengah terpilih bila hanya sebagian dicentang
+  const selectAllRef = useRef<HTMLInputElement>(null)
+  const isPartiallySelected = selectedIds.length > 0 && !isHeaderChecked
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = isPartiallySelected
+  }, [isPartiallySelected])
+
+  const handleClearSelection = () => {
+    setSelectedIds([])
+    clearKeywordSelect()
+  }
+
   return (
-    <div className="space-y-6">
+    <div className={`space-y-6 ${showBulkAction ? 'pb-24 sm:pb-0' : ''}`}>
       {/* 1. Milestone Stepper: Step 2 Active */}
       <MilestoneStepper currentStep={2} />
 
@@ -320,7 +332,7 @@ export const KeywordPage: React.FC = () => {
 
         {/* Action Row: Koreksi Massal (Hanya muncul jika diceklis > 1 item atau ceklis induk) */}
         {showBulkAction && (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1 animate-in fade-in">
+          <div className="hidden sm:flex sm:flex-row sm:items-center justify-between gap-3 pt-1 animate-in fade-in">
             <div className="text-xs text-slate-500 font-medium">
               <span className="text-[#1866EF] font-semibold bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-md inline-block">
                 {selectedIds.length} kata kunci dipilih
@@ -344,6 +356,45 @@ export const KeywordPage: React.FC = () => {
                 className="h-9 px-4 bg-[#1866EF] hover:bg-blue-600 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 <Edit className="w-3.5 h-3.5" />
+                <span>Koreksi Massal</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Ponsel: Pilih semua (cakupan = semua hasil filter) */}
+        <label className="sm:hidden flex items-center gap-3 min-h-11 px-3 rounded-lg border border-[#DBEAFE] bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input
+            ref={selectAllRef}
+            type="checkbox"
+            checked={isHeaderChecked}
+            onChange={handleToggleSelectAll}
+            disabled={filteredKeywords.length === 0}
+            className="w-5 h-5 rounded border-slate-300 text-[#1866EF] focus:ring-blue-500 cursor-pointer"
+          />
+          <span>Pilih semua ({filteredKeywords.length} hasil)</span>
+        </label>
+
+        {/* Ponsel: bilah aksi tetap di bawah layar saat ada pilihan massal */}
+        {showBulkAction && (
+          <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] space-y-2">
+            <p className="text-xs font-semibold text-[#1866EF]">
+              {selectedIds.length} kata kunci dipilih
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={handleClearSelection}
+                className="flex-1 min-h-11 bg-white active:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold rounded-lg cursor-pointer"
+              >
+                Batal Pilih
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenBulkOverride}
+                className="flex-[1.4] min-h-11 bg-[#1866EF] active:bg-blue-700 text-white text-xs font-semibold rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Edit className="w-4 h-4" />
                 <span>Koreksi Massal</span>
               </button>
             </div>
