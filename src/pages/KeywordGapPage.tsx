@@ -129,8 +129,9 @@ export const KeywordGapPage: React.FC = () => {
 
       {/* 4. Main Table Container */}
       <div className="bg-white border border-[#DBEAFE] rounded-xl p-5 shadow-xs space-y-4">
-        {/* Full width Search Box */}
-        <div className="relative w-full">
+        {/* Search Box + Bersihkan Filter */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="relative w-full sm:flex-1">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
@@ -142,6 +143,17 @@ export const KeywordGapPage: React.FC = () => {
             placeholder="Filter kata kunci gap ..."
             className="w-full pl-10 pr-4 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#1866EF] text-slate-800"
           />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setSearchQuery('')
+            setActivePage(1)
+          }}
+          className="w-full sm:w-auto h-10 px-4 border border-[#FECACA] hover:bg-rose-50 text-[#B91C1C] text-xs font-semibold rounded-lg transition-colors cursor-pointer shrink-0"
+        >
+          Bersihkan Filter
+        </button>
         </div>
 
         {/* Table matching KeywordPage column and border styling */}

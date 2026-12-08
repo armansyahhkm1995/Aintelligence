@@ -113,7 +113,7 @@ export const EditorialRulesTab: React.FC<EditorialRulesTabProps> = ({
             <ChevronDown className="absolute right-3 top-3.5 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
 
-          {(searchRule || filterCategory || filterStatus) && (
+          {(
             <button
               type="button"
               onClick={() => {

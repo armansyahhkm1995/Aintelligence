@@ -24,8 +24,6 @@ export const ClusterFilterBar: React.FC<ClusterFilterBarProps> = ({
   onTopicChange,
   onClearFilters,
 }) => {
-  const hasActiveFilters = Boolean(searchQuery || filterStatus || filterIntent || filterTopic)
-
   return (
     <div className="bg-white border border-[#DBEAFE] rounded-xl p-4 shadow-xs space-y-3">
       {/* Search Input on Top */}
@@ -94,7 +92,7 @@ export const ClusterFilterBar: React.FC<ClusterFilterBarProps> = ({
         </div>
 
         {/* Bersihkan Filter Button */}
-        {hasActiveFilters && (
+        {(
           <button
             type="button"
             onClick={onClearFilters}

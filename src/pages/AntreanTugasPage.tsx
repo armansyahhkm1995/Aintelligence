@@ -427,10 +427,10 @@ export const AntreanTugasPage: React.FC = () => {
           </div>
 
           {/* Pagination Bar */}
-          <MobilePagination totalItems={counts.antre + counts.diproses + counts.selesai + counts.gagal} noun="tugas" pageSizeOptions={[10, 25, 50]} />
+          <MobilePagination totalItems={counts.antre + counts.diproses + counts.selesai + counts.gagal} pageSizeOptions={[10, 25, 50]} />
           <div className="p-3.5 bg-white border-t border-[#DBEAFE] hidden sm:flex sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <div className="flex items-center justify-between w-full sm:w-auto gap-2">
-              <span>Menampilkan 1-10 dari {counts.antre + counts.diproses + counts.selesai + counts.gagal} tugas</span>
+              <span>Menampilkan 1-10 dari {counts.antre + counts.diproses + counts.selesai + counts.gagal} data</span>
               <div className="relative">
                 <select className="h-[28px] pl-2 pr-6 bg-white border border-[#DBEAFE] rounded text-xs text-slate-700 appearance-none cursor-pointer">
                   <option>10 / hal</option>
