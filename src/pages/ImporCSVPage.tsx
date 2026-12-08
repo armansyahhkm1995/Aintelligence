@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import writeXlsxFile, { type SheetData, type Row } from 'write-excel-file/browser'
 import { useToast } from '../context/ToastContext'
 import { useApp } from '../context/AppContext'
@@ -9,16 +9,14 @@ import {
   KEYWORD_GAP_PREVIEW_DATA,
   HISTORY_DATA,
 } from '../components/import-csv/importCsvData'
-import type { DuplicateFileInfo } from '../components/import-csv/types'
 import { CsvRetentionBanner } from '../components/import-csv/CsvRetentionBanner'
 import { CsvDropzone } from '../components/import-csv/CsvDropzone'
-import { CsvDuplicateModal } from '../components/import-csv/CsvDuplicateModal'
 import { CsvMetricsCards } from '../components/import-csv/CsvMetricsCards'
 import { CsvPreviewTable } from '../components/import-csv/CsvPreviewTable'
 import { CsvHistoryTable } from '../components/import-csv/CsvHistoryTable'
 
 export const ImporCSVPage: React.FC = () => {
-  const { showSuccess, showWarning } = useToast()
+  const { showSuccess, showWarning, showError } = useToast()
   const {
     csvCooldownMonths,
     setNewKeywordsBadgeCount,
@@ -27,8 +25,6 @@ export const ImporCSVPage: React.FC = () => {
   } = useApp()
 
   const [isUploading, setIsUploading] = useState<boolean>(false)
-  const [isDuplicateAlertOpen, setIsDuplicateAlertOpen] = useState(false)
-  const [duplicateFileInfo, setDuplicateFileInfo] = useState<DuplicateFileInfo | null>(null)
   const [isUploadDropdownOpen, setIsUploadDropdownOpen] = useState(false)
   const [selectedImportType, setSelectedImportType] = useState<'keyword' | 'keyword_gap'>('keyword')
   const [previewFileName, setPreviewFileName] = useState<string>('semrush_keywords_export_nov2026.csv')
@@ -50,10 +46,12 @@ export const ImporCSVPage: React.FC = () => {
     },
   ])
 
-  const handleSelectImportType = (type: 'keyword' | 'keyword_gap', forceNewFile: boolean = false) => {
-    setIsUploadDropdownOpen(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const pendingTypeRef = useRef<'keyword' | 'keyword_gap'>('keyword')
 
-    // 1. Validasi Token Quota
+  // Klik opsi impor -> buka pemilih berkas asli di komputer pengguna
+  const handleOpenFilePicker = (type: 'keyword' | 'keyword_gap') => {
+    setIsUploadDropdownOpen(false)
     if (isTokenExhausted) {
       showWarning(
         'Unggah Ditolak (Token Habis)',
@@ -61,42 +59,37 @@ export const ImporCSVPage: React.FC = () => {
       )
       return
     }
+    pendingTypeRef.current = type
+    fileInputRef.current?.click()
+  }
 
-    const targetFileName = forceNewFile
-      ? type === 'keyword'
-        ? `semrush_keywords_update_${Date.now().toString().slice(-4)}.csv`
-        : `semrush_gap_update_${Date.now().toString().slice(-4)}.csv`
-      : type === 'keyword'
-      ? 'semrush_keywords_export_nov2026.csv'
-      : 'semrush_keyword_gap_detik_liputan6.csv'
+  const handleFileChosen = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      showWarning(
+        'Format Berkas Tidak Didukung',
+        `Berkas '${file.name}' bukan CSV. Gunakan berkas .CSV hasil ekspor Semrush.`
+      )
+      return
+    }
+    handleSelectImportType(pendingTypeRef.current, file)
+  }
 
-    const targetFileSize = forceNewFile ? 1520100 : type === 'keyword' ? 1420580 : 984500
+  const handleSelectImportType = (type: 'keyword' | 'keyword_gap', file: File) => {
+    const targetFileName = file.name
+    const targetFileSize = file.size
 
     // 2. Validasi Duplikasi Berdasarkan Metadata (Nama Berkas & Ukuran Berkas)
-    const isDuplicate = !forceNewFile && importedFileRegistry.some(
+    const duplicateOf = importedFileRegistry.find(
       (item) => item.fileName.toLowerCase() === targetFileName.toLowerCase() && item.sizeBytes === targetFileSize
     )
 
-    if (isDuplicate) {
-      setDuplicateFileInfo({
-        fileName: targetFileName,
-        previousDate: '3 Jul 2026, 09:31 (Ukuran: ' + (targetFileSize / 1000000).toFixed(2) + ' MB)',
-        similarity: 100,
-        matchedKeywords:
-          type === 'keyword'
-            ? [
-                'cara daftar bansos kemensos online 2027',
-                'bantuan subsidi upah pekerja kemnaker',
-                'cek desil bansos dtks jateng online',
-                'panduan reksadana 2026',
-                'syarat buat paspor online 2026',
-              ]
-            : ['ligue 1', 'klasemen liga 1', 'piala dunia', 'google gemini', 'la liga'],
-      })
-      setIsDuplicateAlertOpen(true)
-      showWarning(
-        'Berkas Duplikat Terdeteksi',
-        `Berkas '${targetFileName}' dengan metadata yang sama sudah pernah diimpor sebelumnya.`
+    if (duplicateOf) {
+      showError(
+        'Unggah Ditolak: Berkas Duplikat',
+        `Berkas '${targetFileName}' dengan nama dan ukuran yang sama (${(targetFileSize / 1000000).toFixed(2)} MB) sudah diimpor pada ${duplicateOf.uploadDate}. Ubah berkas atau gunakan ekspor Semrush terbaru.`
       )
       return
     }
@@ -442,16 +435,16 @@ export const ImporCSVPage: React.FC = () => {
         isUploading={isUploading}
         isDropdownOpen={isUploadDropdownOpen}
         setIsDropdownOpen={setIsUploadDropdownOpen}
-        onSelectImportType={(type) => handleSelectImportType(type, false)}
+        onSelectImportType={handleOpenFilePicker}
         isTokenExhausted={isTokenExhausted}
       />
 
-      {/* Duplicate Alert Modal */}
-      <CsvDuplicateModal
-        isOpen={isDuplicateAlertOpen}
-        info={duplicateFileInfo}
-        cooldownMonths={csvCooldownMonths}
-        onClose={() => setIsDuplicateAlertOpen(false)}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".csv,text/csv"
+        className="hidden"
+        onChange={handleFileChosen}
       />
 
       {/* Metrics Row: 3 Cards Informasi CSV */}
