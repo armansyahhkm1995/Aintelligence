@@ -41,7 +41,7 @@ export const MobilePagination: React.FC<MobilePaginationProps> = ({
 
   // Bila posisi aslinya masih di bawah layar (daftar lebih tinggi dari layar), paginasi
   // ditempel sebagai bottom bar; begitu posisi aslinya terlihat, ia kembali inline.
-  // Hanya satu paginasi yang menempel sekaligus (yang terdekat di bawah layar).
+  // Hanya dipakai di halaman dengan satu tabel.
   useEffect(() => {
     const check = () => {
       const el = slotRef.current
@@ -49,15 +49,9 @@ export const MobilePagination: React.FC<MobilePaginationProps> = ({
       const vh = window.innerHeight
       const top = el.getBoundingClientRect().top
       const listTop = el.parentElement?.getBoundingClientRect().top ?? top
-      let nearest = true
-      if (top > vh) {
-        document.querySelectorAll<HTMLElement>('[data-m-slot]').forEach((o) => {
-          if (o === el) return
-          const t = o.getBoundingClientRect().top
-          if (t > vh && t < top) nearest = false
-        })
-      }
-      setDocked(top > vh && listTop < vh - 80 && nearest)
+      // Halaman dengan banyak tabel (mis. Ringkasan): tidak ditempel, agar tidak membingungkan
+      const multiple = document.querySelectorAll('[data-m-slot]').length > 1
+      setDocked(!multiple && top > vh && listTop < vh - 80)
     }
     let raf = 0
     const onScroll = () => {
