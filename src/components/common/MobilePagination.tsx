@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface MobilePaginationProps {
@@ -34,6 +34,57 @@ export const MobilePagination: React.FC<MobilePaginationProps> = ({
   onPageSizeChange,
   pageSizeOptions = [5, 10, 25],
 }) => {
+  const slotRef = useRef<HTMLDivElement>(null)
+  const [docked, setDocked] = useState(false)
+  const [barHeight, setBarHeight] = useState(0)
+  const barRef = useRef<HTMLDivElement>(null)
+
+  // Bila posisi aslinya masih di bawah layar (daftar lebih tinggi dari layar), paginasi
+  // ditempel sebagai bottom bar; begitu posisi aslinya terlihat, ia kembali inline.
+  // Hanya satu paginasi yang menempel sekaligus (yang terdekat di bawah layar).
+  useEffect(() => {
+    const check = () => {
+      const el = slotRef.current
+      if (!el) return
+      const vh = window.innerHeight
+      const top = el.getBoundingClientRect().top
+      const listTop = el.parentElement?.getBoundingClientRect().top ?? top
+      let nearest = true
+      if (top > vh) {
+        document.querySelectorAll<HTMLElement>('[data-m-slot]').forEach((o) => {
+          if (o === el) return
+          const t = o.getBoundingClientRect().top
+          if (t > vh && t < top) nearest = false
+        })
+      }
+      setDocked(top > vh && listTop < vh - 80 && nearest)
+    }
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(check)
+    }
+    check()
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    window.addEventListener('resize', onScroll)
+    const t = window.setTimeout(check, 300)
+    const ro = new ResizeObserver(onScroll)
+    ro.observe(document.body)
+    const main = document.querySelector('main')
+    if (main) ro.observe(main)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(t)
+      ro.disconnect()
+      document.removeEventListener('scroll', onScroll, { capture: true } as EventListenerOptions)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (barRef.current) setBarHeight(barRef.current.offsetHeight)
+  })
+
   const [innerPage, setInnerPage] = useState(1)
   const [innerSize, setInnerSize] = useState(pageSizeOptions[0])
 
@@ -61,7 +112,16 @@ export const MobilePagination: React.FC<MobilePaginationProps> = ({
     'w-9 h-9 shrink-0 flex items-center justify-center border border-slate-200 rounded-lg text-slate-700 active:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer'
 
   return (
-    <div className="sm:hidden pt-2 space-y-2.5 text-xs text-slate-600">
+    <div ref={slotRef} data-m-slot className="sm:hidden" style={docked && barHeight ? { minHeight: barHeight } : undefined}>
+    <div
+      ref={barRef}
+      data-m-pagination={docked ? 'docked' : undefined}
+      className={`space-y-2.5 text-xs text-slate-600 ${
+        docked
+          ? 'fixed bottom-0 inset-x-0 z-20 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]'
+          : 'pt-2'
+      }`}
+    >
       <p>
         Menampilkan {start}-{end} dari {totalItems} {noun}
       </p>
@@ -121,6 +181,7 @@ export const MobilePagination: React.FC<MobilePaginationProps> = ({
           </button>
         </div>
       </div>
+    </div>
     </div>
   )
 }

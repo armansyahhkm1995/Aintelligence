@@ -255,3 +255,10 @@ a,
     min-height: 1.75rem;
   }
 }
+
+/* Paginasi bottom bar di ponsel: naik di atas bilah aksi massal bila keduanya tampil */
+@media (max-width: 639px) {
+  body:has([data-bulk-bar]) [data-m-pagination='docked'] {
+    bottom: 5.6rem;
+  }
+}

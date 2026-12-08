@@ -377,7 +377,7 @@ export const KeywordPage: React.FC = () => {
 
         {/* Ponsel: bilah aksi tetap di bawah layar saat ada pilihan massal */}
         {showBulkAction && (
-          <div className="sm:hidden fixed bottom-0 inset-x-0 !mb-0 !mt-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] space-y-2">
+          <div data-bulk-bar className="sm:hidden fixed bottom-0 inset-x-0 !mb-0 !mt-0 z-30 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] space-y-2">
             <p className="text-xs font-semibold text-[#1866EF]">
               {selectedIds.length} kata kunci dipilih
             </p>

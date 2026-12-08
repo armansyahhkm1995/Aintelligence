@@ -40,12 +40,12 @@ export const AdminPipelineStepper: React.FC<AdminPipelineStepperProps> = ({ onNa
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
       {steps.map((st, i) => (
         <div
           key={i}
           onClick={() => onNavigate(st.page)}
-          className="bg-white border border-[#DBEAFE] rounded-xl p-4 shadow-xs hover:border-blue-400 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group"
+          className={`bg-white border border-[#DBEAFE] rounded-xl p-3 sm:p-4 shadow-xs hover:border-blue-400 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group ${i === steps.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}
         >
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
@@ -54,7 +54,7 @@ export const AdminPipelineStepper: React.FC<AdminPipelineStepperProps> = ({ onNa
             <div className="text-lg font-bold text-slate-900 mt-1 group-hover:text-[#1866EF] transition-colors">
               {st.count}
             </div>
-            <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">{st.sub}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5 sm:line-clamp-1">{st.sub}</p>
           </div>
           <div className="flex items-center gap-1 text-[11px] font-semibold text-[#1866EF] mt-3 group-hover:underline">
             <span>Buka Modul</span>
